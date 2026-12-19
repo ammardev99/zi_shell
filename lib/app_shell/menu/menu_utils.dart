@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
 // import 'package:zitokit/app_shell/sand_box/test_shell_global.dart';
 
+import '../../app_store/store_screen.dart';
 import '../app_shell_io.dart';
 import '../sand_box/test_shell_global.dart';
 
@@ -42,6 +43,16 @@ final List<MenuModel> menuList = [
     label: 'Store Settings',
     group: MenuGroup.userAccount,
     action: ZiTapAction(type: ZiTapActionType.openPage, page: StoreMenuView()),
+  ),
+  // // Store
+  MenuModel(
+    prefix: Icons.store_mall_directory_rounded,
+    label: 'Play Services',
+    group: MenuGroup.userAccount,
+    action: ZiTapAction(
+      type: ZiTapActionType.openPage,
+      page: StoreHomeScreen(),
+    ),
   ),
   // // Edit Profile
   MenuModel(
@@ -142,8 +153,7 @@ final List<MenuModel> menuList = [
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
-      url:
-          "https://play.google.com/store/apps/developer?id=samz+creation&hl=en&gl=US",
+      url: "https://play.google.com/store/apps/developer?id=samz+creation&hl=en&gl=US",
     ),
   ),
   // Share App
@@ -181,8 +191,7 @@ final List<MenuModel> menuList = [
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
-      url:
-          'https://play.google.com/store/apps/developer?id=samz+creation&hl=en&gl=US',
+      url: 'https://play.google.com/store/apps/developer?id=samz+creation&hl=en&gl=US',
     ),
   ),
 
@@ -233,38 +242,37 @@ Widget buildGroupedMenu(
   final effectiveGroups = groups ?? MenuGroup.values;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
-    children:
-        effectiveGroups.map((group) {
-          final items =
-              menuList
-                  // .where((e) => e.group == group && e.state != MenuState.hidden)
-                  .where((e) => e.group == group)
-                  .toList();
-          if (items.isEmpty) return const SizedBox.shrink();
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (showGroupTitle)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12, left: 12, bottom: 4),
-                  child: Text(
-                    group.name.toUpperCase(),
-                    style: ZiTypoStyles.caption,
-                  ),
-                ),
-              ...items.map((item) {
-                return ZiMenuTile1(
-                  icon: item.prefix,
-                  iconPrefixColor:
-                      item.label == "Logout" ? Colors.red : Colors.grey,
-                  label: item.label,
-                  action: item.action,
-                  // enabled: item.state == MenuState.enabled,
-                  // action:  item.state == MenuState.enabled ? item.action : null,
-                );
-              }),
-            ],
-          );
-        }).toList(),
+    children: effectiveGroups.map((group) {
+      final items = menuList
+          // .where((e) => e.group == group && e.state != MenuState.hidden)
+          .where((e) => e.group == group)
+          .toList();
+      if (items.isEmpty) return const SizedBox.shrink();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (showGroupTitle)
+            Padding(
+              padding: const EdgeInsets.only(top: 12, left: 12, bottom: 4),
+              child: Text(
+                group.name.toUpperCase(),
+                style: ZiTypoStyles.caption,
+              ),
+            ),
+          ...items.map((item) {
+            return ZiMenuTile1(
+              icon: item.prefix,
+              iconPrefixColor: item.label == "Logout"
+                  ? Colors.red
+                  : Colors.grey,
+              label: item.label,
+              action: item.action,
+              // enabled: item.state == MenuState.enabled,
+              // action:  item.state == MenuState.enabled ? item.action : null,
+            );
+          }),
+        ],
+      );
+    }).toList(),
   );
 }
