@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'screens/app_info_screen.dart';
 import 'screens/orientation_screen.dart';
 import 'screens/storage_screen.dart';
+import 'screens/store_screen.dart';
 
 class StoreHomeScreen extends StatelessWidget {
   const StoreHomeScreen({super.key});
@@ -31,6 +32,13 @@ class StoreHomeScreen extends StatelessWidget {
             title: 'Orientation',
             subtitle: 'portrait / landscape / all',
             onTap: () => _push(context, const OrientationScreen()),
+          ),
+          // Add a new _Card:
+          _Card(
+            icon: Icons.storefront,
+            title: 'Store',
+            subtitle: 'listing, review, update',
+            onTap: () => _push(context, const StoreScreen()),
           ),
         ],
       ),

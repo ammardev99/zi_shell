@@ -21,10 +21,13 @@ Future<void> main() async {
   // 2. Store initialization
   await ZiStore.init(
     const ZiStoreConfig(
-      androidPackageId: 'com.example.zi_store_test_app',
+      androidPackageId: 'com.genico.bounce',
+      developerId: 'Genico', // for "More Apps"
+      // androidPackageId: 'com.example.zi_store_test_app',
       enableLocalStorage: true,
       autoTrackLifecycle: true,
       allowRotation: false, // start locked to portrait
+      // enableDebug: true,
     ),
   );
 
