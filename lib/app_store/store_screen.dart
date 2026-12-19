@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'screens/ads_screen.dart';
 import 'screens/app_info_screen.dart';
 import 'screens/orientation_screen.dart';
 import 'screens/storage_screen.dart';
@@ -39,6 +40,12 @@ class StoreHomeScreen extends StatelessWidget {
             title: 'Store',
             subtitle: 'listing, review, update',
             onTap: () => _push(context, const StoreScreen()),
+          ),
+          _Card(
+            icon: Icons.ads_click,
+            title: 'Ads',
+            subtitle: 'banner, interstitial, open, rewarded',
+            onTap: () => _push(context, const AdsScreen()),
           ),
         ],
       ),

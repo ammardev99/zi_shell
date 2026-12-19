@@ -23,11 +23,18 @@ Future<void> main() async {
     const ZiStoreConfig(
       androidPackageId: 'com.genico.bounce',
       developerId: 'Genico', // for "More Apps"
-      // androidPackageId: 'com.example.zi_store_test_app',
       enableLocalStorage: true,
       autoTrackLifecycle: true,
       allowRotation: false, // start locked to portrait
       // enableDebug: true,
+      ads: ZiAdsConfig(
+        androidBannerId: 'ca-app-pub-3940256099942544/6300978111', // test banner
+        androidInterstitialId: 'ca-app-pub-3940256099942544/1033173712', // test interstitial
+        androidOpenId: 'ca-app-pub-3940256099942544/1852886787', // test app open
+        androidRewardedId: 'ca-app-pub-3940256099942544/5218716816', // test rewarded
+        enabled: true
+      ),
+      // useTestAds: true, // for AdMob test ads
     ),
   );
 
