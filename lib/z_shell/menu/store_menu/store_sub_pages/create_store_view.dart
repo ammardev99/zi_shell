@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
-import '../../../app_shell_io.dart';
+import '../../../z_shell_io.dart';
 
 class CreateStoreView extends StatefulWidget {
   const CreateStoreView({super.key});

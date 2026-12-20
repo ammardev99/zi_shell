@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:zi_core/zi_core_io.dart';
 import 'package:zi_core_store/zi_core_store.dart';
 
 class AdsScreen extends StatefulWidget {
@@ -85,8 +86,8 @@ class _AdsScreenState extends State<AdsScreen> {
     final s = ZiStore.ads;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ads'),
+      appBar: ZiAppBarB(
+        title: 'Ads',
         actions: [
           IconButton(
             icon: const Icon(Icons.bug_report),
@@ -137,6 +138,13 @@ class _AdsScreenState extends State<AdsScreen> {
                 const SizedBox(height: 8),
               ],
             ],
+          ),
+
+          // _BannerFeedDemo(itemCount: 10),
+          _Section(
+            title: 'Banner in Feed',
+            icon: Icons.view_list_outlined,
+            children: const [_ResponsiveBannerFeedSection(itemCount: 8)],
           ),
 
           _Section(
@@ -234,7 +242,7 @@ class _AdsScreenState extends State<AdsScreen> {
           ),
 
           _Section(
-            title: 'Toggle premium (test gating)',
+            title: 'Toggle premium',
             icon: Icons.workspace_premium,
             children: [
               SwitchListTile(
@@ -344,6 +352,96 @@ class _Action extends StatelessWidget {
         label: Text(label),
         onPressed: onTap,
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(40)),
+      ),
+    );
+  }
+}
+
+class _ResponsiveBannerFeedSection extends StatefulWidget {
+  const _ResponsiveBannerFeedSection({required this.itemCount});
+
+  final int itemCount;
+
+  @override
+  State<_ResponsiveBannerFeedSection> createState() =>
+      _ResponsiveBannerFeedSectionState();
+}
+
+class _ResponsiveBannerFeedSectionState
+    extends State<_ResponsiveBannerFeedSection> {
+  final Map<int, int> _slotVersions = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final s = ZiStore.ads;
+    if (!s.showBanner) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 8),
+        child: Text('Banner gated off (showBanner == false)'),
+      );
+    }
+
+    final isWide = MediaQuery.sizeOf(context).width >= 600;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // final bannerHeight = isWide ? 90.0 : 80.0;
+        final pairCount = (widget.itemCount + 1) ~/ 2;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: List.generate(pairCount, (pairIndex) {
+            final firstTile = pairIndex * 2 + 1;
+            final secondTile = firstTile + 1;
+            final hasSecond = secondTile <= widget.itemCount;
+            final bannerSlot = pairIndex + 1;
+            final version = _slotVersions[bannerSlot] ?? 1;
+
+            return Column(
+              key: ValueKey('pair_$bannerSlot'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (isWide && hasSecond)
+                  Row(
+                    children: [
+                      Expanded(child: _buildTile(context, firstTile, isWide)),
+                      const SizedBox(width: 8),
+                      Expanded(child: _buildTile(context, secondTile, isWide)),
+                    ],
+                  )
+                else ...[
+                  _buildTile(context, firstTile, isWide),
+                  if (hasSecond) _buildTile(context, secondTile, isWide),
+                ],
+                SizedBox(
+                  width: constraints.maxWidth,
+                  // height: bannerHeight,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Center(
+                      child: ZiAdsBanner(
+                        key: ValueKey('zi_banner_${bannerSlot}_v$version'),
+                      ),
+                    ),
+                  ),
+                ),
+                if (pairIndex < pairCount - 1) const Divider(height: 16),
+              ],
+            );
+          }),
+        );
+      },
+    );
+  }
+
+  Widget _buildTile(BuildContext context, int tileNumber, bool isWide) {
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      child: ListTile(
+        dense: !isWide,
+        leading: CircleAvatar(child: Text('$tileNumber')),
+        title: Text('Tile $tileNumber'),
+        subtitle: const Text('Sample list item'),
       ),
     );
   }

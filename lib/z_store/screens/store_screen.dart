@@ -126,8 +126,8 @@ Update:
     final prefs = ZiStore.storage.prefs;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Store'),
+      appBar: ZiAppBarB(
+        title: 'Store',
         actions: [
           IconButton(
             tooltip: 'Print data to terminal',
@@ -179,6 +179,18 @@ Update:
                 'Not available / failed',
               ),
             ),
+
+            _btn(
+              Icons.star,
+              'Request review (force + fallback)',
+              () => _requestReviewWithFallback(force: true),
+            ),
+            _btn(
+              Icons.star_outline,
+              'Request if eligible (+ fallback)',
+              () => _requestReviewWithFallback(force: false),
+            ),
+
             _btn(
               Icons.star_outline,
               'Request if eligible',
@@ -228,5 +240,28 @@ Update:
         ],
       ),
     );
+  }
+
+  Future<void> _requestReviewWithFallback({bool force = false}) async {
+    final store = ZiStore.store;
+
+    final ok = force
+        ? await store.review.request()
+        : await store.review.requestIfEligible();
+
+    if (ok) {
+      _snack('Review flow triggered');
+      if (mounted) setState(() {});
+      return;
+    }
+
+    // Fallback: open the Play Store / App Store listing directly
+    final opened = await store.openListing();
+    _snack(
+      opened
+          ? 'Opened store listing (review fallback)'
+          : 'Could not open review or store listing',
+    );
+    if (mounted) setState(() {});
   }
 }

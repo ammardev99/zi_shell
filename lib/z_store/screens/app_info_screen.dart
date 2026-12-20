@@ -9,7 +9,12 @@ class AppInfoScreen extends StatelessWidget {
   void _toast(BuildContext context, String msg) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(msg), duration: const Duration(milliseconds: 800)));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(msg),
+          duration: const Duration(milliseconds: 800),
+        ),
+      );
   }
 
   void _copy(BuildContext context, String label, String value) {
@@ -44,40 +49,54 @@ class AppInfoScreen extends StatelessWidget {
     };
 
     Widget section(String title, Map<String, String> items) => Card(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                const SizedBox(height: 8),
-                for (final e in items.entries)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: 145,
-                          child: Text(e.key, style: const TextStyle(color: Colors.grey, fontFamily: 'monospace', fontSize: 12)),
-                        ),
-                        Expanded(
-                          child: SelectableText(
-                            e.value.isEmpty ? '(empty)' : e.value,
-                            style: const TextStyle(fontFamily: 'monospace', fontSize: 13, fontWeight: FontWeight.w500),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             ),
-          ),
-        );
+            const SizedBox(height: 8),
+            for (final e in items.entries)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 145,
+                      child: Text(
+                        e.key,
+                        style: const TextStyle(
+                          color: Colors.grey,
+                          fontFamily: 'monospace',
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: SelectableText(
+                        e.value.isEmpty ? '(empty)' : e.value,
+                        style: const TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('App Info'),
+      appBar: ZiAppBarB(
+        title: 'App Info',
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline),
@@ -108,18 +127,23 @@ class AppInfoScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text('Copy', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                  const Text(
+                    'Copy',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  ),
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.copy),
                     label: const Text('Copy versionString'),
-                    onPressed: () => _copy(context, 'versionString', info.versionString),
+                    onPressed: () =>
+                        _copy(context, 'versionString', info.versionString),
                   ),
                   const SizedBox(height: 6),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.copy),
                     label: const Text('Copy packageName'),
-                    onPressed: () => _copy(context, 'packageName', info.packageName),
+                    onPressed: () =>
+                        _copy(context, 'packageName', info.packageName),
                   ),
                 ],
               ),

@@ -35,7 +35,12 @@ class _StorageScreenState extends State<StorageScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(msg), duration: const Duration(milliseconds: 800)));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(msg),
+          duration: const Duration(milliseconds: 800),
+        ),
+      );
   }
 
   void _logAll() {
@@ -68,7 +73,12 @@ class _StorageScreenState extends State<StorageScreen> {
     _snack('Storage status logged to terminal');
   }
 
-  Widget _toggle(String title, bool value, Future<void> Function(bool) onSave, String label) {
+  Widget _toggle(
+    String title,
+    bool value,
+    Future<void> Function(bool) onSave,
+    String label,
+  ) {
     return SwitchListTile(
       contentPadding: EdgeInsets.zero,
       title: Text(title),
@@ -87,8 +97,8 @@ class _StorageScreenState extends State<StorageScreen> {
     final favs = p.favorites.get();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Storage'),
+      appBar: ZiAppBarB(
+        title: 'Storage',
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline),
@@ -125,7 +135,12 @@ class _StorageScreenState extends State<StorageScreen> {
             title: 'Onboarding',
             icon: Icons.waving_hand,
             children: [
-              _toggle('Onboarding completed', p.onboardingCompleted.get(), p.onboardingCompleted.set, 'Onboarding'),
+              _toggle(
+                'Onboarding completed',
+                p.onboardingCompleted.get(),
+                p.onboardingCompleted.set,
+                'Onboarding',
+              ),
             ],
           ),
           _Section(
@@ -136,7 +151,9 @@ class _StorageScreenState extends State<StorageScreen> {
                 label: 'Display name',
                 controller: _nameCtrl,
                 onSave: () async {
-                  await p.userDisplayName.set(_nameCtrl.text.isEmpty ? null : _nameCtrl.text);
+                  await p.userDisplayName.set(
+                    _nameCtrl.text.isEmpty ? null : _nameCtrl.text,
+                  );
                   await _snack('Name saved');
                 },
               ),
@@ -144,11 +161,18 @@ class _StorageScreenState extends State<StorageScreen> {
                 label: 'Email',
                 controller: _emailCtrl,
                 onSave: () async {
-                  await p.userEmail.set(_emailCtrl.text.isEmpty ? null : _emailCtrl.text);
+                  await p.userEmail.set(
+                    _emailCtrl.text.isEmpty ? null : _emailCtrl.text,
+                  );
                   await _snack('Email saved');
                 },
               ),
-              _toggle('Guest mode', p.guestMode.get(), p.guestMode.set, 'Guest'),
+              _toggle(
+                'Guest mode',
+                p.guestMode.get(),
+                p.guestMode.set,
+                'Guest',
+              ),
             ],
           ),
           _Section(
@@ -177,34 +201,53 @@ class _StorageScreenState extends State<StorageScreen> {
                   await _snack('Font scale: ${v.toStringAsFixed(2)}');
                 },
               ),
-              _toggle('Sound', p.soundEnabled.get(), p.soundEnabled.set, 'Sound'),
-              _toggle('Notifications', p.notificationsEnabled.get(), p.notificationsEnabled.set, 'Notifications'),
+              _toggle(
+                'Sound',
+                p.soundEnabled.get(),
+                p.soundEnabled.set,
+                'Sound',
+              ),
+              _toggle(
+                'Notifications',
+                p.notificationsEnabled.get(),
+                p.notificationsEnabled.set,
+                'Notifications',
+              ),
             ],
           ),
           _Section(
             title: 'Consent',
             icon: Icons.verified_user_outlined,
             children: [
-              _toggle('Terms accepted', p.termsAccepted.get(), p.termsAccepted.set, 'T&C'),
-              _toggle('Personalized ads', p.personalizedAds.get(), p.personalizedAds.set, 'Personalized ads'),
+              _toggle(
+                'Terms accepted',
+                p.termsAccepted.get(),
+                p.termsAccepted.set,
+                'T&C',
+              ),
+              _toggle(
+                'Personalized ads',
+                p.personalizedAds.get(),
+                p.personalizedAds.set,
+                'Personalized ads',
+              ),
             ],
           ),
           _Section(
             title: 'Premium',
             icon: Icons.workspace_premium,
             children: [
-              _toggle(
-                'Is premium',
-                p.isPremium.get(),
-                (v) async {
-                  await p.isPremium.set(v);
-                  await p.premiumSource.set(v ? 'test' : null);
-                  await p.subscriptionExpiry.set(
-                    v ? DateTime.now().add(const Duration(days: 30)).toIso8601String() : null,
-                  );
-                },
-                'Premium',
-              ),
+              _toggle('Is premium', p.isPremium.get(), (v) async {
+                await p.isPremium.set(v);
+                await p.premiumSource.set(v ? 'test' : null);
+                await p.subscriptionExpiry.set(
+                  v
+                      ? DateTime.now()
+                            .add(const Duration(days: 30))
+                            .toIso8601String()
+                      : null,
+                );
+              }, 'Premium'),
               _Row('Source', p.premiumSource.get() ?? '—'),
               _Row('Expires', p.subscriptionExpiry.get() ?? '—'),
             ],
@@ -218,7 +261,10 @@ class _StorageScreenState extends State<StorageScreen> {
                   Expanded(
                     child: TextField(
                       controller: _favCtrl,
-                      decoration: const InputDecoration(labelText: 'New favorite', isDense: true),
+                      decoration: const InputDecoration(
+                        labelText: 'New favorite',
+                        isDense: true,
+                      ),
                     ),
                   ),
                   IconButton(
@@ -237,7 +283,10 @@ class _StorageScreenState extends State<StorageScreen> {
               ),
               const SizedBox(height: 8),
               if (favs.isEmpty)
-                const Text('No favorites', style: TextStyle(fontStyle: FontStyle.italic))
+                const Text(
+                  'No favorites',
+                  style: TextStyle(fontStyle: FontStyle.italic),
+                )
               else
                 Wrap(
                   spacing: 6,
@@ -247,7 +296,9 @@ class _StorageScreenState extends State<StorageScreen> {
                       InputChip(
                         label: Text(f),
                         onDeleted: () async {
-                          await p.favorites.set(favs.where((e) => e != f).toList());
+                          await p.favorites.set(
+                            favs.where((e) => e != f).toList(),
+                          );
                           await _snack('Removed: $f');
                           if (mounted) setState(() {});
                         },
@@ -266,17 +317,28 @@ class _StorageScreenState extends State<StorageScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Clear all ZiStore prefs?'),
-        content: const Text('Removes every key starting with "zi_store_". Session info is re-seeded.'),
+        content: const Text(
+          'Removes every key starting with "zi_store_". Session info is re-seeded.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: const Text('Clear')),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Clear'),
+          ),
         ],
       ),
     );
     if (confirmed != true) return;
 
     final storage = ZiStoreLocalStorage.instance;
-    final keys = storage.getKeys().where((k) => k.startsWith(ZiStorageKeys.prefix)).toList();
+    final keys = storage
+        .getKeys()
+        .where((k) => k.startsWith(ZiStorageKeys.prefix))
+        .toList();
     for (final k in keys) {
       await storage.remove(k);
     }
@@ -293,7 +355,11 @@ class _Section extends StatelessWidget {
   final IconData icon;
   final List<Widget> children;
 
-  const _Section({required this.title, required this.icon, required this.children});
+  const _Section({
+    required this.title,
+    required this.icon,
+    required this.children,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -317,34 +383,49 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          children: [
-            Expanded(child: Text(label, style: const TextStyle(color: Colors.grey))),
-            Flexible(
-              child: Text(value, textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w500)),
-            ),
-          ],
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(label, style: const TextStyle(color: Colors.grey)),
         ),
-      );
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.right,
+            style: const TextStyle(fontWeight: FontWeight.w500),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _TextRow extends StatelessWidget {
   final String label;
   final TextEditingController controller;
   final Future<void> Function() onSave;
-  const _TextRow({required this.label, required this.controller, required this.onSave});
+  const _TextRow({
+    required this.label,
+    required this.controller,
+    required this.onSave,
+  });
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          children: [
-            Expanded(child: TextField(controller: controller, decoration: InputDecoration(labelText: label, isDense: true))),
-            IconButton(icon: const Icon(Icons.save), onPressed: onSave),
-          ],
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: controller,
+            decoration: InputDecoration(labelText: label, isDense: true),
+          ),
         ),
-      );
+        IconButton(icon: const Icon(Icons.save), onPressed: onSave),
+      ],
+    ),
+  );
 }
 
 class _DropdownRow<T> extends StatelessWidget {
@@ -352,22 +433,30 @@ class _DropdownRow<T> extends StatelessWidget {
   final T value;
   final List<T> items;
   final Future<void> Function(T?) onChanged;
-  const _DropdownRow({required this.label, required this.value, required this.items, required this.onChanged});
+  const _DropdownRow({
+    required this.label,
+    required this.value,
+    required this.items,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          children: [
-            Expanded(child: Text(label)),
-            DropdownButton<T>(
-              value: items.contains(value) ? value : items.first,
-              items: [for (final i in items) DropdownMenuItem(value: i, child: Text(i.toString()))],
-              onChanged: onChanged,
-            ),
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      children: [
+        Expanded(child: Text(label)),
+        DropdownButton<T>(
+          value: items.contains(value) ? value : items.first,
+          items: [
+            for (final i in items)
+              DropdownMenuItem(value: i, child: Text(i.toString())),
           ],
+          onChanged: onChanged,
         ),
-      );
+      ],
+    ),
+  );
 }
 
 class _SliderRow extends StatefulWidget {
@@ -396,20 +485,25 @@ class _SliderRowState extends State<_SliderRow> {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
           children: [
-            Row(children: [Expanded(child: Text(widget.label)), Text(_value.toStringAsFixed(2))]),
-            Slider(
-              value: _value.clamp(widget.min, widget.max),
-              min: widget.min,
-              max: widget.max,
-              divisions: widget.divisions,
-              onChanged: (v) => setState(() => _value = v),
-              onChangeEnd: widget.onSave,
-            ),
+            Expanded(child: Text(widget.label)),
+            Text(_value.toStringAsFixed(2)),
           ],
         ),
-      );
+        Slider(
+          value: _value.clamp(widget.min, widget.max),
+          min: widget.min,
+          max: widget.max,
+          divisions: widget.divisions,
+          onChanged: (v) => setState(() => _value = v),
+          onChangeEnd: widget.onSave,
+        ),
+      ],
+    ),
+  );
 }

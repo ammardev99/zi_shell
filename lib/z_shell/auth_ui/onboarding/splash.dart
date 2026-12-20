@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
 
-import '../../app_shell_io.dart';
+import '../../z_shell_io.dart';
 
 class ZiSplashScreen extends StatefulWidget {
   const ZiSplashScreen({super.key});
@@ -40,6 +40,10 @@ class _ZiSplashScreenState extends State<ZiSplashScreen>
           );
         });
       }
+      // Navigator.pushReplacement(
+      //   context,
+      //   MaterialPageRoute(builder: (_) => const OnboardingView()),
+      // );
     });
   }
 
@@ -69,9 +73,7 @@ class _ZiSplashScreenState extends State<ZiSplashScreen>
                 const Spacer(),
                 Text(
                   ShellData.appSplash.description!,
-                  style: ZiTypoStyles.bodyMd.copyWith(
-                    color: ZiColors.surface,
-                  ),
+                  style: ZiTypoStyles.bodyMd.copyWith(color: ZiColors.surface),
                   textAlign: TextAlign.center,
                 ),
               ],

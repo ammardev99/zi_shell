@@ -6,7 +6,7 @@ import 'package:zi_core_store/zi_core_store.dart';
 // import 'package:zitokit/app_shell/sand_box/test_shell_global.dart';
 
 import '../../z_store/store_screen.dart';
-import '../app_shell_io.dart';
+import '../z_shell_io.dart';
 import '../sand_box/test_shell_global.dart';
 
 enum MenuGroup {
@@ -44,17 +44,6 @@ final List<MenuModel> menuList = [
     label: 'Store Settings',
     group: MenuGroup.userAccount,
     action: ZiTapAction(type: ZiTapActionType.openPage, page: StoreMenuView()),
-  ),
-  // // Store
-  MenuModel(
-    // prefix: Icons.adb,
-    prefix: Icons.apps,
-    label: 'Play Services',
-    group: MenuGroup.userAccount,
-    action: ZiTapAction(
-      type: ZiTapActionType.openPage,
-      page: StoreHomeScreen(),
-    ),
   ),
   // // Edit Profile
   MenuModel(
@@ -143,21 +132,20 @@ final List<MenuModel> menuList = [
     prefix: Icons.list_alt_rounded,
     label: 'Terms & Conditions',
     group: MenuGroup.appShell,
-    action: ZiTapAction(
-      type: ZiTapActionType.openPage,
-      page: TermsPageView(),
-    ),
+    action: ZiTapAction(type: ZiTapActionType.openPage, page: TermsPageView()),
   ),
   // Share App
-  // MenuModel(
-  //   prefix: Icons.share_outlined,
-  //   label: 'Share App',
-  //   group: MenuGroup.appShell,
-  //   action: ZiTapAction(
-  //     type: ZiTapActionType.openPage,
-  //     page: TermsConditionsPage(),
-  //   ),
-  // ),
+  MenuModel(
+    prefix: Icons.share_outlined,
+    label: 'Share App',
+    group: MenuGroup.appShell,
+    action: ZiTapAction(
+      type: ZiTapActionType.share,
+      text: "Install This App ${ZiStore.app.info.appName}", //Test
+      link:
+          "https://play.google.com/store/apps/details?id=${ZiStore.store.packageId}", // link
+    ),
+  ),
   // Disclaimer
   // MenuModel(
   //   prefix: Icons.cast_outlined,
@@ -176,13 +164,14 @@ final List<MenuModel> menuList = [
   //   ),
   // ),
   // Rate App
-MenuModel(
+  MenuModel(
     prefix: Icons.star_rate_outlined,
     label: 'Rate App',
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
-      url: 'https://play.google.com/store/apps/details?id=${ZiStore.store.packageId}',
+      url:
+          'https://play.google.com/store/apps/details?id=${ZiStore.store.packageId}',
     ),
   ),
 
@@ -193,7 +182,8 @@ MenuModel(
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
-      url: 'https://play.google.com/store/apps/developer?id=${ZiStore.store.developerId}',
+      url:
+          'https://play.google.com/store/apps/developer?id=${ZiStore.store.developerId}',
     ),
   ),
   // Logout
@@ -201,7 +191,17 @@ MenuModel(
   // if
   // Test Page
   if (AppConfig.environment == ZiEnvironment.development) ...{
-    //Shell Iamges
+    // Store
+    MenuModel(
+      // prefix: Icons.adb,
+      prefix: Icons.apps,
+      label: 'Play Services',
+      group: MenuGroup.userAccount,
+      action: ZiTapAction(
+        type: ZiTapActionType.openPage,
+        page: StoreHomeScreen(),
+      ),
+    ), //Shell Iamges
     MenuModel(
       prefix: Icons.developer_mode,
       label: 'Shell Assets Images',

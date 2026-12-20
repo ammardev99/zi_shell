@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
 import 'package:zi_core_store/zi_core_store.dart';
 
-import '../app_shell_io.dart';
+import '../z_shell_io.dart';
 
 class MenuView extends StatelessWidget {
   const MenuView({super.key});

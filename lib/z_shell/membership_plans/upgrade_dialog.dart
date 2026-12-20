@@ -2436,7 +2436,7 @@
 import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
 
-import '../app_shell_io.dart';
+import '../z_shell_io.dart';
 
 class UpgradeDialog extends StatefulWidget {
   final String currentPlan;
@@ -2688,9 +2688,11 @@ class _UpgradeDialogState extends State<UpgradeDialog> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Icon(
-                    Icons.check_circle_rounded,
+                    Icons.verified,
+                    // Icons.verified_rounded,
+                    // Icons.check_circle_outline_rounded,
                     size: 18,
-                    color: ZiColors.success,
+                    color: ZiColors.primary,
                   ),
                   const SizedBox(width: 10),
                   Expanded(child: Text(f, style: ZiTypoStyles.bodyMd)),

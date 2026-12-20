@@ -36,10 +36,12 @@ class _AuthScreenState extends State<AuthScreen> {
     ZiLogger.log('Last snack AuthScreen: $_status');
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(msg),
-        duration: const Duration(milliseconds: 1000),
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(msg),
+          duration: const Duration(milliseconds: 1000),
+        ),
+      );
   }
 
   void _dumpStateToLog() {
@@ -62,7 +64,9 @@ class _AuthScreenState extends State<AuthScreen> {
     ZiLogger.log('biometric.available: $_biometricAvailable');
     ZiLogger.log('biometric.enrolled: $_biometricEnrolled');
     ZiLogger.log('config.enabled: ${auth.config.enabled}');
-    ZiLogger.log('config.enableGoogleSignIn: ${auth.config.enableGoogleSignIn}');
+    ZiLogger.log(
+      'config.enableGoogleSignIn: ${auth.config.enableGoogleSignIn}',
+    );
     ZiLogger.log('config.enableBiometric: ${auth.config.enableBiometric}');
     ZiLogger.log('=============================');
 
@@ -74,8 +78,8 @@ class _AuthScreenState extends State<AuthScreen> {
     final user = ZiStore.auth.currentUser;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Auth'),
+      appBar: ZiAppBarB(
+        title: 'Auth',
         actions: [
           IconButton(
             icon: const Icon(Icons.terminal),
@@ -92,10 +96,14 @@ class _AuthScreenState extends State<AuthScreen> {
             children: [
               _Row('initialized', '${ZiStore.auth.isInitialized}'),
               _Row('isSignedIn', '${ZiStore.auth.isSignedIn}'),
-              _Row('google.initialized',
-                  '${ZiStore.auth.google.isInitialized}'),
-              _Row('google.hasLiveAccount',
-                  '${ZiStore.auth.google.hasLiveAccount}'),
+              _Row(
+                'google.initialized',
+                '${ZiStore.auth.google.isInitialized}',
+              ),
+              _Row(
+                'google.hasLiveAccount',
+                '${ZiStore.auth.google.hasLiveAccount}',
+              ),
             ],
           ),
 
@@ -106,8 +114,10 @@ class _AuthScreenState extends State<AuthScreen> {
               if (user == null)
                 const Padding(
                   padding: EdgeInsets.all(8),
-                  child: Text('Not signed in',
-                      style: TextStyle(fontStyle: FontStyle.italic)),
+                  child: Text(
+                    'Not signed in',
+                    style: TextStyle(fontStyle: FontStyle.italic),
+                  ),
                 )
               else ...[
                 _Row('id', user.id),
@@ -135,8 +145,12 @@ class _AuthScreenState extends State<AuthScreen> {
                 onTap: () async {
                   ZiLogger.log('AuthScreen: Google signIn started');
                   final u = await ZiStore.auth.google.signIn();
-                  ZiLogger.log('AuthScreen: Google signIn result -> ${u?.email ?? 'null'}');
-                  await _snack(u == null ? 'Cancelled' : 'Signed in: ${u.email}');
+                  ZiLogger.log(
+                    'AuthScreen: Google signIn result -> ${u?.email ?? 'null'}',
+                  );
+                  await _snack(
+                    u == null ? 'Cancelled' : 'Signed in: ${u.email}',
+                  );
                   setState(() {});
                 },
               ),
@@ -146,8 +160,12 @@ class _AuthScreenState extends State<AuthScreen> {
                 onTap: () async {
                   ZiLogger.log('AuthScreen: Google signInSilently started');
                   final u = await ZiStore.auth.google.signInSilently();
-                  ZiLogger.log('AuthScreen: Google signInSilently result -> ${u?.email ?? 'null'}');
-                  await _snack(u == null ? 'No silent session' : 'Restored: ${u.email}');
+                  ZiLogger.log(
+                    'AuthScreen: Google signInSilently result -> ${u?.email ?? 'null'}',
+                  );
+                  await _snack(
+                    u == null ? 'No silent session' : 'Restored: ${u.email}',
+                  );
                   setState(() {});
                 },
               ),
@@ -179,7 +197,9 @@ class _AuthScreenState extends State<AuthScreen> {
                   final ok = await ZiStore.auth.biometric.authenticate(
                     reason: 'Confirm identity to continue',
                   );
-                  ZiLogger.log('AuthScreen: biometric authenticate result -> $ok');
+                  ZiLogger.log(
+                    'AuthScreen: biometric authenticate result -> $ok',
+                  );
                   await _snack(ok ? 'Authenticated ✅' : 'Failed / cancelled');
                 },
               ),
@@ -189,7 +209,9 @@ class _AuthScreenState extends State<AuthScreen> {
                 onTap: () async {
                   ZiLogger.log('AuthScreen: refreshing biometric availability');
                   await _refreshBiometricStatus();
-                  ZiLogger.log('AuthScreen: biometric available=$_biometricAvailable, enrolled=$_biometricEnrolled');
+                  ZiLogger.log(
+                    'AuthScreen: biometric available=$_biometricAvailable, enrolled=$_biometricEnrolled',
+                  );
                   await _snack('Refreshed');
                 },
               ),
@@ -271,11 +293,7 @@ class _Action extends StatelessWidget {
   final String label;
   final Future<void> Function() onTap;
 
-  const _Action({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
+  const _Action({required this.icon, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -286,9 +304,7 @@ class _Action extends StatelessWidget {
         icon: Icon(icon),
         label: Text(label),
         onPressed: onTap,
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size.fromHeight(40),
-        ),
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(40)),
       ),
     );
   }

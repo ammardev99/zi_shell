@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
+import 'package:zi_core_store/zi_core_store.dart';
 
-import '../app_shell_io.dart';
+import '../z_shell_io.dart';
 
 class AboutPageView extends StatelessWidget {
   const AboutPageView({super.key});
@@ -41,6 +42,12 @@ class AboutPageView extends StatelessWidget {
                       ),
                     ),
 
+                    Center(
+                      child: Text(
+                        ZiStore.app.info.versionString,
+                        style: ZiTypoStyles.noXsm,
+                      ),
+                    ),
                     const SizedBox(height: 8),
 
                     Text(

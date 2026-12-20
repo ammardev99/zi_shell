@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zi_core/zi_core_io.dart';
 import 'package:zi_core_store/zi_core_store.dart';
 
 class StorageDebugScreen extends StatefulWidget {
@@ -40,8 +41,8 @@ class _StorageDebugScreenState extends State<StorageDebugScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('All prefs (${_prefs.length})'),
+      appBar: ZiAppBarB(
+        title: 'All prefs (${_prefs.length})',
         actions: [
           IconButton(icon: const Icon(Icons.refresh), onPressed: _load),
         ],
@@ -49,49 +50,51 @@ class _StorageDebugScreenState extends State<StorageDebugScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _prefs.isEmpty
-              ? const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Text(
-                      'No ZiStore prefs stored yet.\nGo back and toggle something.',
-                      textAlign: TextAlign.center,
+          ? const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'No ZiStore prefs stored yet.\nGo back and toggle something.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            )
+          : ListView.separated(
+              itemCount: _prefs.length,
+              // ignore: unnecessary_underscores
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (context, i) {
+                final entry = _prefs.entries.elementAt(i);
+                final shortKey = entry.key.replaceFirst(
+                  ZiStorageKeys.prefix,
+                  '',
+                );
+                final value = entry.value;
+                return ListTile(
+                  dense: true,
+                  title: Text(
+                    shortKey,
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
                     ),
                   ),
-                )
-              : ListView.separated(
-                  itemCount: _prefs.length,
-                  // ignore: unnecessary_underscores
-                  separatorBuilder: (_, __) => const Divider(height: 1),
-                  itemBuilder: (context, i) {
-                    final entry = _prefs.entries.elementAt(i);
-                    final shortKey = entry.key
-                        .replaceFirst(ZiStorageKeys.prefix, '');
-                    final value = entry.value;
-                    return ListTile(
-                      dense: true,
-                      title: Text(
-                        shortKey,
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
-                      ),
-                      subtitle: Text(
-                        '$value   (${value.runtimeType})',
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 12,
-                        ),
-                      ),
-                      onLongPress: () async {
-                        final sp = await SharedPreferences.getInstance();
-                        await sp.remove(entry.key);
-                        await _load();
-                      },
-                    );
+                  subtitle: Text(
+                    '$value   (${value.runtimeType})',
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      fontSize: 12,
+                    ),
+                  ),
+                  onLongPress: () async {
+                    final sp = await SharedPreferences.getInstance();
+                    await sp.remove(entry.key);
+                    await _load();
                   },
-                ),
+                );
+              },
+            ),
     );
   }
 }

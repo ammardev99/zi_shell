@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:zi_core/zi_core_io.dart';
 
-import 'screens/ads_screen.dart';
-import 'screens/app_info_screen.dart';
-import 'screens/auth_screen.dart';
-import 'screens/orientation_screen.dart';
-import 'screens/storage_screen.dart';
-import 'screens/store_screen.dart';
+import 'z_store_io.dart';
 
 class StoreHomeScreen extends StatelessWidget {
   const StoreHomeScreen({super.key});
@@ -13,16 +9,10 @@ class StoreHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('ZiStore Test')),
+      appBar: ZiAppBarB(title: 'ZiStore Services', centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [
-          _Card(
-            icon: Icons.storage,
-            title: 'Storage',
-            subtitle: 'SharedPreferences pref API',
-            onTap: () => _push(context, const StorageScreen()),
-          ),
           _Card(
             icon: Icons.info_outline,
             title: 'App Info',
@@ -35,7 +25,26 @@ class StoreHomeScreen extends StatelessWidget {
             subtitle: 'portrait / landscape / all',
             onTap: () => _push(context, const OrientationScreen()),
           ),
-          // Add a new _Card:
+
+          Divider(),
+          Divider(),
+
+          _Card(
+            icon: Icons.storage,
+            title: 'Storage',
+            subtitle: 'SharedPreferences pref API',
+            onTap: () => _push(context, const StorageScreen()),
+          ),
+
+          Divider(),
+          Divider(),
+
+          _Card(
+            icon: Icons.lock_open,
+            title: 'Auth',
+            subtitle: 'Google sign-in, biometrics',
+            onTap: () => _push(context, const AuthScreen()),
+          ),
           _Card(
             icon: Icons.storefront,
             title: 'Store',
@@ -47,12 +56,6 @@ class StoreHomeScreen extends StatelessWidget {
             title: 'Ads',
             subtitle: 'banner, interstitial, open, rewarded',
             onTap: () => _push(context, const AdsScreen()),
-          ),
-          _Card(
-            icon: Icons.lock_open,
-            title: 'Auth',
-            subtitle: 'Google sign-in, biometrics',
-            onTap: () => _push(context, const AuthScreen()),
           ),
         ],
       ),

@@ -3,7 +3,7 @@ import 'package:zi_core/zi_core_io.dart';
 
 // import '../../../features_slices/view_io.dart';
 import '../../../features_slices/view_io.dart';
-import '../../app_shell_io.dart';
+import '../../z_shell_io.dart';
 
 class ZAppGateView extends StatelessWidget {
   const ZAppGateView({super.key});
@@ -22,29 +22,29 @@ class ZAppGateView extends StatelessWidget {
             isTitle: true,
           ),
           ziGap(10),
-          // ZiButtonB(
-          //   expand: true,
-          //   label: "Create New Account",
-          //   variant: ZiButtonVariantB.primary,
-          //   action: () {
-          //     Navigator.push(
-          //       context,
-          //       MaterialPageRoute(builder: (_) => const SignupView()),
-          //     );
-          //   },
-          // ),
-          // ziGap(10),
-          // ZiButtonB(
-          //   expand: true,
-          //   label: "Login Account",
-          //   variant: ZiButtonVariantB.outline,
-          //   action: () {
-          //     Navigator.pushReplacement(
-          //       context,
-          //       MaterialPageRoute(builder: (_) => const LoginView()),
-          //     );
-          //   },
-          // ),
+          ZiButtonB(
+            expand: true,
+            label: "Create New Account",
+            variant: ZiButtonVariantB.outline,
+            action: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SignupView()),
+              );
+            },
+          ),
+          ziGap(10),
+          ZiButtonB(
+            expand: true,
+            label: "Login Account",
+            variant: ZiButtonVariantB.outline,
+            action: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => const LoginView()),
+              );
+            },
+          ),
           ziGap(10),
           ZiButtonB(
             expand: true,

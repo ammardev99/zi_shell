@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
 
-import '../z_shell/app_shell_io.dart';
+import '../z_shell/z_shell_io.dart';
 import 'aa_slice/aa_slice_io.dart';
 
 class NameAppView extends StatefulWidget {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:zi_core/zi_core_io.dart';
 import 'package:zi_core_store/zi_core_store.dart';
 
 class OrientationScreen extends StatefulWidget {
@@ -62,7 +63,7 @@ class _OrientationScreenState extends State<OrientationScreen> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Orientation')),
+      appBar: ZiAppBarB(title: 'Orientation'),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [

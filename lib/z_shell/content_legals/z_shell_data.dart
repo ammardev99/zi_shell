@@ -1,4 +1,4 @@
-import '../app_shell_io.dart';
+import '../z_shell_io.dart';
 
 class ShellContent {
   final String? image;
@@ -70,17 +70,17 @@ abstract class ShellData {
   static const List<ShellContent> onboarding = [
     ShellContent(
       image: ShellImages.onBoarding1,
-      title: 'Create Your Store in 5 Minutes',
+      title: 'Create Store in 5 Minutes',
       info: 'Set up products or services instantly with zero technical setup.',
     ),
     ShellContent(
       image: ShellImages.onBoarding1,
-      title: 'Replace WhatsApp Ordering Chaos',
+      title: 'Replace Manual Ordering',
       info: 'Turn chats into structured orders with a simple system.',
     ),
     ShellContent(
       image: ShellImages.onBoarding1,
-      title: 'Share Your Store Link',
+      title: 'Share Store Link Easily',
       info: 'Customers browse and order directly from your public store page.',
     ),
   ];
