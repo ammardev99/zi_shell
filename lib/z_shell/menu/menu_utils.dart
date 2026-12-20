@@ -2,9 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
+import 'package:zi_core_store/zi_core_store.dart';
 // import 'package:zitokit/app_shell/sand_box/test_shell_global.dart';
 
-import '../../app_store/store_screen.dart';
+import '../../z_store/store_screen.dart';
 import '../app_shell_io.dart';
 import '../sand_box/test_shell_global.dart';
 
@@ -144,17 +145,7 @@ final List<MenuModel> menuList = [
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openPage,
-      page: TermsConditionsPageView(),
-    ),
-  ),
-  // Rate App
-  MenuModel(
-    prefix: Icons.star_rate_outlined,
-    label: 'Rate App',
-    group: MenuGroup.appShell,
-    action: ZiTapAction(
-      type: ZiTapActionType.openUrl,
-      url: "https://play.google.com/store/apps/developer?id=samz+creation&hl=en&gl=US",
+      page: TermsPageView(),
     ),
   ),
   // Share App
@@ -184,23 +175,42 @@ final List<MenuModel> menuList = [
   //     page: ReturnRefundPolicyPage(),
   //   ),
   // ),
+  // Rate App
+MenuModel(
+    prefix: Icons.star_rate_outlined,
+    label: 'Rate App',
+    group: MenuGroup.appShell,
+    action: ZiTapAction(
+      type: ZiTapActionType.openUrl,
+      url: 'https://play.google.com/store/apps/details?id=${ZiStore.store.packageId}',
+    ),
+  ),
 
-  // More Apps
+  // More Apps (this one is already correct)
   MenuModel(
     prefix: Icons.category_outlined,
     label: 'More Apps',
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
-      url: 'https://play.google.com/store/apps/developer?id=samz+creation&hl=en&gl=US',
+      url: 'https://play.google.com/store/apps/developer?id=${ZiStore.store.developerId}',
     ),
   ),
-
   // Logout
 
   // if
   // Test Page
   if (AppConfig.environment == ZiEnvironment.development) ...{
+    //Shell Iamges
+    MenuModel(
+      prefix: Icons.developer_mode,
+      label: 'Shell Assets Images',
+      group: MenuGroup.development,
+      action: ZiTapAction(
+        type: ZiTapActionType.openPage,
+        page: ShellAssetsScreen(),
+      ),
+    ),
     //Test Shell
     MenuModel(
       prefix: Icons.developer_mode,

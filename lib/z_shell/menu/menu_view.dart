@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
+import 'package:zi_core_store/zi_core_store.dart';
 
 import '../app_shell_io.dart';
 
@@ -78,6 +79,14 @@ class MenuView extends StatelessWidget {
                     },
                   ),
                 ),
+                ziGap(10),
+                Center(
+                  child: Text(
+                    ZiStore.app.info.versionString,
+                    style: ZiTypoStyles.noXsm,
+                  ),
+                ),
+                ziGap(20),
               ],
             ),
           ),

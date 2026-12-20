@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
 import 'package:zi_core_store/zi_core_store.dart';
-import 'package:zi_shell/app_shell/app_shell_io.dart';
+import 'package:zi_shell/z_shell/app_shell_io.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

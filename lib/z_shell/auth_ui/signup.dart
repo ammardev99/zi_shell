@@ -120,7 +120,7 @@ class _SignupViewState extends State<SignupView> {
                           context,
                           MaterialPageRoute(
                             builder:
-                                (context) => const TermsConditionsPageView(),
+                                (context) => const TermsPageView(),
                           ),
                         );
                       },

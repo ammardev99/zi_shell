@@ -1066,7 +1066,7 @@ packages:
       path: "D:/Apps/zis/zi_core_store"
       relative: false
     source: path
-    version: "0.0.3"
+    version: "0.0.4"
 sdks:
   dart: ">=3.13.5 <4.0.0"
   flutter: ">=3.47.0"
