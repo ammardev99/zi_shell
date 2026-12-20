@@ -46,7 +46,8 @@ final List<MenuModel> menuList = [
   ),
   // // Store
   MenuModel(
-    prefix: Icons.store_mall_directory_rounded,
+    // prefix: Icons.adb,
+    prefix: Icons.apps,
     label: 'Play Services',
     group: MenuGroup.userAccount,
     action: ZiTapAction(
